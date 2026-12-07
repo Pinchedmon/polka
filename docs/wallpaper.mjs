@@ -1,5 +1,5 @@
-import {verifyWallpaper, pinWallpaper, enableCustomWallpaper, clearWallpaperCache} from './wallpaper-install.mjs?v=20261117-4';
-import {request, listFiles, upload} from './client.mjs?v=20261117-4';
+import {verifyWallpaper, pinWallpaper, enableCustomWallpaper, clearWallpaperCache} from './wallpaper-install.mjs?v=20261207-1';
+import {request, listFiles, upload} from './client.mjs?v=20261207-1';
 import {dimensions, framing, grayscale, encodeBmp} from './wallpaper-image.mjs';
 
 export function initWallpaperEditor({getOrigin, isBusy, setBusy, onSaved}) {

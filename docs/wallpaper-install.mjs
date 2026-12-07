@@ -1,4 +1,4 @@
-import {request, listFiles, upload} from './client.mjs?v=20261117-4';
+import {request, listFiles, upload} from './client.mjs?v=20261207-1';
 
 export async function verifyWallpaper(origin, path, file, signal) {
   signal.throwIfAborted();

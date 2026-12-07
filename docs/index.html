@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Nunito:wght@400;600;700;800&family=Unbounded:wght@600;700&display=swap">
-<link rel="stylesheet" href="./web.css?v=20261117-5">
-<script type="module" src="./app.mjs?v=20261117-5"></script>
+<link rel="stylesheet" href="./web.css?v=20261207-1">
+<script type="module" src="./app.mjs?v=20261207-1"></script>
 </head>
 <body>
 <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -98,11 +98,40 @@
       </div>
     </div>
   </section>
+  <section class="fonts" aria-labelledby="fonts-title">
+    <div class="wallpaper-heading"><div><h2 id="fonts-title">Шрифт, которым приятно читать</h2><p>Загрузите свой шрифт и настройте текст — без долгих поисков в меню читалки.</p></div><label class="image-picker" for="font-files">Выбрать шрифт<input id="font-files" type="file" accept=".ttf,.otf,.cpfont" multiple></label></div>
+    <div class="fonts-layout">
+      <div class="font-add" id="font-drop">
+        <figure id="font-specimen" class="font-specimen">
+          <figcaption id="font-specimen-label">Предпросмотр шрифта</figcaption>
+          <p class="specimen-title">Глава первая</p>
+          <p class="specimen-text">Съешь же ещё этих мягких французских булок, да выпей чаю. В доме было тихо, и только страницы шуршали под лампой.</p>
+          <p class="specimen-glyphs">Аа Бб Вв Ёё Йй · Aa Bb Gg · 0123456789 «—»</p>
+        </figure>
+        <ul id="font-picked" class="queue font-picked" aria-label="Выбранные файлы шрифтов"></ul>
+        <label for="font-family">Название на читалке</label>
+        <input id="font-family" maxlength="31" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Например, Literata">
+        <p id="font-family-hint" class="hint"></p>
+        <label class="wp-pin"><input id="font-select-after" type="checkbox" checked>Сразу читать этим шрифтом</label>
+        <div class="wp-actions"><button id="font-send" type="button" disabled>На читалку</button><button id="font-stop" type="button" class="secondary" hidden>Остановить</button><button id="font-clear" type="button" class="text-button" hidden>Очистить</button></div>
+        <p id="font-status" class="hint" role="status">Перетащите .ttf, .otf или .cpfont сюда. Предпросмотр работает и без подключения.</p>
+        <p class="hint"><span id="font-format-hint">X4 Pro понимает TTF и OTF напрямую. Для X4 без PSRAM нужен .cpfont.</span> Готовые шрифты с кириллицей — в <a href="https://github.com/crosspoint-reader/crosspoint-fonts/releases" target="_blank" rel="noopener noreferrer">каталоге CrossPoint</a>. Нужна прошивка CrossPoint 2.0+.</p>
+      </div>
+      <div class="font-device">
+        <div class="section-title"><h2>Шрифты на читалке <span id="font-count" class="muted"></span></h2><button id="font-refresh" type="button" class="text-button" disabled>Обновить</button></div>
+        <ul id="font-installed" class="remote-files font-list" aria-label="Шрифты на читалке"></ul>
+        <p id="font-installed-status" class="empty">Подключите читалку, чтобы увидеть её шрифты.</p>
+        <fieldset id="reading-settings" class="reading-settings" disabled hidden><legend>Как выглядит текст</legend><div id="reading-fields" class="reading-fields"></div></fieldset>
+        <p id="settings-status" class="hint" role="status"></p>
+      </div>
+    </div>
+  </section>
   <details class="help" id="help"><summary>Как подключиться?</summary><ol><li>На Xteink с CrossPoint откройте <b>File Transfer</b>. Оставьте этот экран открытым до конца передачи.</li><li>Подключите оба устройства к одной Wi-Fi сети. Если используете точку доступа читалки, сначала откройте Полку, затем подключитесь к сети CrossPoint-Reader.</li><li>Введите IP-адрес или ссылку с экрана читалки. Для точки доступа обычно используется <button id="hotspot" class="text-button">192.168.4.1</button>.</li><li>В Chrome разрешите сайту доступ к локальной сети. Нужна прошивка с поддержкой CORS; в старых версиях или других браузерах подключение может блокироваться.</li><li>Выберите папку, добавьте файлы и нажмите «Отправить». Файлы с совпадающими именами не заменяются.</li></ol><p>Если соединение блокируется, <a id="device-link" href="http://crosspoint.local/files" target="_blank" rel="noopener noreferrer">откройте встроенный интерфейс читалки</a> или используйте <a href="./android.html">приложение для Android</a>. Заводская прошивка Xteink не поддерживается.</p></details>
 </main>
 <footer><span class="footer-brand">Полка <span>Сделано для любви к чтению.</span></span><span>Ваши файлы остаются в вашей сети.</span><a href="https://new.donatepay.ru/donate/1536180">Поддержать Полку</a></footer>
 </div>
 <dialog id="folder-dialog"><form id="folder-form"><h2>Новая папка</h2><label for="folder-name">Название</label><input id="folder-name" maxlength="100" required autocomplete="off"><p id="folder-error" role="alert"></p><div class="dialog-actions"><button type="button" id="folder-cancel" class="secondary">Отмена</button><button type="submit" id="folder-create">Создать</button></div></form></dialog>
+<dialog id="font-dialog"><form id="font-dialog-form"><h2>Удалить шрифт?</h2><p id="font-dialog-text"></p><div class="dialog-actions"><button type="button" id="font-dialog-cancel" class="secondary">Оставить</button><button type="submit" class="danger">Удалить</button></div></form></dialog>
 <noscript><p>Для подключения и передачи файлов включите JavaScript.</p></noscript>
 </body>
 </html>

@@ -1,6 +1,7 @@
-import {initWallpaperEditor} from './wallpaper.mjs?v=20261117-5';
-import {deviceOrigin, childPath, parentPath, formatSize, request, listFiles, upload} from './client.mjs?v=20261117-4';
-let wallpaperEditor;
+import {initWallpaperEditor} from './wallpaper.mjs?v=20261207-1';
+import {initFontManager} from './fonts.mjs?v=20261207-1';
+import {deviceOrigin, childPath, parentPath, formatSize, request, listFiles, upload} from './client.mjs?v=20261207-1';
+let wallpaperEditor, fontManager;
 const $ = id => document.getElementById(id);
 let origin = null, path = '/', remote = [], queue = [], busy = false, transferring = false, connecting = false, controller;
 try { $('address').value = localStorage.getItem('polka-address') || 'crosspoint.local'; } catch { /* Storage may be disabled. */ }
@@ -28,6 +29,7 @@ function controls() {
   renderBreadcrumbs();
   syncVisuals();
   wallpaperEditor?.sync();
+  fontManager?.sync();
 }
 function make(tag, className, text) {
   const node = document.createElement(tag); if (className) node.className = className;
@@ -137,6 +139,7 @@ $('address').addEventListener('input', () => {
   origin = null; path = '/'; remote = []; controls(); renderRemote();
   $('folder-status').textContent = 'Подключитесь к читалке по новому адресу.';
   $('device-status').textContent = 'Адрес изменён. Нажмите «Подключить».'; link(); notice();
+  fontManager?.reset();
 });
 $('hotspot').onclick = () => { $('address').value = '192.168.4.1'; $('address').dispatchEvent(new Event('input')); $('address').focus(); };
 $('connect-form').onsubmit = async event => {
@@ -156,6 +159,7 @@ $('connect-form').onsubmit = async event => {
   finally {
     connecting = false; setBusy(false);
     if (!origin) $('folder-status').textContent = 'Не удалось подключиться. Проверьте адрес и инструкцию ниже.';
+    if (origin) fontManager?.refresh(); else fontManager?.reset();
   }
 };
 function addFiles(files) {
@@ -236,6 +240,7 @@ $('folder-form').onsubmit = async event => {
   } catch (error) { $('folder-error').textContent = error.message; if (!$('folder-dialog').open) notice(error.message); }
   finally { setBusy(false); $('folder-create').disabled = false; $('folder-cancel').disabled = false; }
 };
-window.addEventListener('beforeunload', event => { if (transferring || wallpaperEditor?.isSending()) { event.preventDefault(); event.returnValue = ''; } });
+window.addEventListener('beforeunload', event => { if (transferring || wallpaperEditor?.isSending() || fontManager?.isSending()) { event.preventDefault(); event.returnValue = ''; } });
 wallpaperEditor = initWallpaperEditor({getOrigin: () => origin, isBusy: () => busy, setBusy, onSaved: async () => { if (origin && !busy) await openFolder(path); }});
+fontManager = initFontManager({getOrigin: () => origin, isBusy: () => busy, setBusy});
 link(); controls(); renderRemote();

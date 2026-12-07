@@ -329,3 +329,63 @@ dialog input { width: 100%; }
   .wp-size input { font-size: 16px; }
   .wp-actions button { flex: 1; }
 }
+
+/* Fonts: specimen on e-ink paper, installed families, reader text settings. */
+.fonts { margin-top: 28px; padding: 28px; background: var(--surface); border: 2px solid var(--line); border-radius: 32px; box-shadow: var(--sticker); }
+.fonts-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.font-add { border-radius: 24px; transition: background .25s, outline-color .25s; }
+.font-add.dragover { outline: 3px dashed var(--accent); outline-offset: 10px; background: #fdf4f8; }
+.font-specimen { --specimen-font: Georgia, "Times New Roman", serif; margin: 0 0 18px; padding: 22px 26px 20px; background: #fbf7ef; color: #232323; border-radius: 18px; border: 10px solid #4a3a5a; box-shadow: 0 6px 0 #2f2240; transform: rotate(-.6deg); }
+.font-specimen figcaption { font: 700 12px/1.3 "Nunito", sans-serif; color: #8d7a9e; margin-bottom: 12px; overflow-wrap: anywhere; }
+.font-specimen p { font-family: var(--specimen-font); margin: 0; }
+.specimen-title { font-size: 22px; font-weight: 700; margin-bottom: 8px !important; }
+.specimen-text { font-size: 17px; line-height: 1.5; text-align: justify; hyphens: auto; }
+.specimen-glyphs { font-size: 14px; color: #555; margin-top: 12px !important; letter-spacing: .3px; }
+.font-picked { max-height: 220px; margin: 0 0 14px; }
+.font-picked li { min-height: 52px; }
+.font-picked li[data-state="error"] .file-detail { color: #c0394f; }
+.font-picked li[data-state="done"] .file-detail { color: var(--mint-deep); font-weight: 700; }
+#font-family { width: 100%; font-variant-ligatures: none; }
+#font-family[aria-invalid="true"] { border-color: #e88a9f; }
+.font-add .hint { margin: 8px 0 0; }
+.font-add .wp-pin { margin-top: 14px; font-size: 14px; }
+#font-send:not(:disabled) { background: var(--accent); box-shadow: 0 4px 0 var(--accent-deep); }
+#font-status { min-height: 40px; overflow-wrap: anywhere; margin-top: 12px; }
+.font-device .section-title h2 { font-size: 17px; }
+.font-device, .font-add { min-width: 0; }
+#font-count { font: 700 13px "Nunito", sans-serif; margin-left: 6px; padding: 2px 9px; background: var(--soft); border-radius: 999px; }
+#font-count:empty { display: none; }
+.font-list { max-height: 330px; margin: 0 0 8px; }
+.font-list li { gap: 10px; padding: 10px 8px; border-radius: 14px; }
+.font-list li.active { background: var(--mint); border-bottom-color: transparent; }
+.font-list .file-name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.font-badge { font-size: 11px; font-weight: 800; color: var(--mint-deep); background: #effaf4; padding: 1px 8px; border-radius: 999px; }
+.font-list button { flex: 0 0 auto; margin: 0; }
+.font-list button.secondary { padding: 7px 14px; font-size: 13px; box-shadow: 0 3px 0 var(--line); }
+.font-list button.text-button { padding: 6px; }
+.font-list button.text-button:hover:not(:disabled) { color: #c0394f; }
+.reading-settings { margin: 22px 0 0; padding: 20px 0 0; border: 0; border-top: 2px dotted var(--line); min-width: 0; }
+.reading-settings legend { font: 600 15px var(--display); padding: 0; margin-bottom: 14px; float: left; width: 100%; }
+.reading-settings:disabled { opacity: .55; }
+.reading-fields { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.reading-field label { font-size: 13px; }
+.reading-field output { float: right; color: var(--accent-deep); font-weight: 800; font-variant-numeric: tabular-nums; }
+.reading-field select { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 9px 12px; cursor: pointer; }
+.reading-field select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px #fbe0ea; outline: none; }
+.reading-field input[type="range"] { width: 100%; accent-color: var(--accent); padding: 0; border: 0; box-shadow: none; min-height: 24px; }
+.reading-toggle { align-self: end; }
+.reading-switch { display: flex; align-items: center; gap: 10px; margin: 0; padding: 9px 0; cursor: pointer; font-size: 14px !important; }
+.reading-switch input { accent-color: var(--accent); width: 18px; height: 18px; margin: 0; flex-shrink: 0; }
+#settings-status { min-height: 20px; }
+button.danger { background: #c0394f; box-shadow: 0 4px 0 #8e2638; }
+button.danger:hover:not(:disabled) { background: #d04a60; }
+#font-dialog p { color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) {
+  .fonts-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 740px) {
+  .fonts { padding: 20px; border-radius: 24px; }
+  .reading-fields { grid-template-columns: minmax(0, 1fr); }
+  .font-specimen { padding: 18px; border-width: 8px; }
+  .reading-field select, #font-family { font-size: 16px; }
+}
