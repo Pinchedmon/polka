@@ -1,17 +1,36 @@
-import {initWallpaperEditor} from './wallpaper.mjs?v=20261207-1';
-import {initFontManager} from './fonts.mjs?v=20261207-1';
+import {initWallpaperEditor} from './wallpaper.mjs?v=20261207-3';
+import {initFontManager} from './fonts.mjs?v=20261207-3';
 import {deviceOrigin, childPath, parentPath, formatSize, request, listFiles, upload} from './client.mjs?v=20261207-1';
 let wallpaperEditor, fontManager;
 const $ = id => document.getElementById(id);
 let origin = null, path = '/', remote = [], queue = [], busy = false, transferring = false, connecting = false, controller;
 try { $('address').value = localStorage.getItem('polka-address') || 'crosspoint.local'; } catch { /* Storage may be disabled. */ }
 function notice(message = '') { $('notice').textContent = message; $('notice').hidden = !message; }
+function connectNotice(message = '') { $('connect-notice').textContent = message; $('connect-notice').hidden = !message; }
+const VIEWS = ['connect', 'menu', 'books', 'fonts', 'wallpaper'];
+let view = '';
+function route() {
+  const wanted = location.hash.slice(1);
+  const next = !origin ? 'connect' : VIEWS.includes(wanted) && wanted !== 'connect' ? wanted : 'menu';
+  $('device-bar').hidden = !origin;
+  if (next === view) return;
+  view = next;
+  for (const name of VIEWS) $(`step-${name}`).hidden = name !== next;
+  window.scrollTo(0, 0);
+  if (next === 'fonts') fontManager?.refresh();
+  if (next === 'books' && origin && !busy) openFolder(path);
+  $(`step-${next}`).querySelector('h1')?.focus({preventScroll: true});
+}
+function deviceName(id) {
+  return (id || 'xteink').split(/[_\s-]+/).map(w => /^x\d/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
 function link() {
   try { $('device-link').href = `${deviceOrigin($('address').value)}/files`; }
   catch { $('device-link').removeAttribute('href'); }
 }
 function controls() {
   $('connect').disabled = busy;
+  $('disconnect').disabled = busy;
   $('address').disabled = busy;
   $('refresh').disabled = busy || !origin;
   $('up').disabled = busy || !origin || path === '/';
@@ -47,12 +66,11 @@ function syncVisuals() {
   document.querySelector('.connection').dataset.state = state;
   const labels = {offline: 'Не подключена', connecting: 'Подключаем…', connected: 'На связи', transferring: 'Передаём'};
   $('connection-label').textContent = labels[state];
+  $('bar-stamp').textContent = labels[state];
   const done = queue.filter(item => item.state === 'done').length;
-  const captions = {offline: 'Для хороших историй', connecting: 'Почти познакомились', connected: done && done === queue.length ? 'Хорошего чтения' : 'Готова к новым историям', transferring: 'Пополняем вашу Полку'};
-  $('reader-caption').textContent = captions[state];
-  $('connect').replaceChildren(document.createTextNode(connecting ? 'Подключаем…' : origin ? 'Подключено ✓' : 'Подключить читалку ↗'));
+  $('connect').textContent = connecting ? 'Подключаем…' : origin ? 'Подключено' : 'Подключить';
   const pending = queue.filter(item => item.state === 'waiting' || item.state === 'error').length;
-  $('send').textContent = pending ? `Отправить · ${pending}` : 'Отправить';
+  $('send').textContent = pending ? `Отправить (${pending})` : 'Отправить';
   $('clear-done').hidden = !done;
   $('overall').hidden = !transferring && !queue.some(item => item.state === 'done' || item.state === 'error');
   const total = queue.reduce((sum, item) => sum + item.file.size, 0);
@@ -81,7 +99,7 @@ function renderQueue() {
   const container = $('queue');
   const keep = new Set(queue.map(item => item.nodes?.row));
   for (const row of [...container.children]) if (!keep.has(row)) row.remove();
-  $('queue-count').textContent = queue.length ? `${queue.length} · ${formatSize(queue.reduce((n, i) => n + i.file.size, 0))}` : 'Пока пусто';
+  $('queue-count').textContent = queue.length ? `${queue.length} шт., ${formatSize(queue.reduce((n, i) => n + i.file.size, 0))}` : 'Очередь пуста';
   for (const item of queue) {
     if (!item.nodes) {
       const row = make('li'), icon = glyph('book'), info = make('div', 'file-info');
@@ -98,7 +116,7 @@ function renderQueue() {
     const {row, icon, progress, detail, remove} = item.nodes;
     row.dataset.state = item.state;
     progress.hidden = item.state !== 'sending'; progress.value = item.progress;
-    const labels = {waiting: 'В очереди', sending: item.progress >= 1 ? 'Сохраняем на читалке…' : `${Math.floor(item.progress * 100)}% · отправляем`, done: 'Уже на читалке', error: item.error};
+    const labels = {waiting: 'В очереди', sending: item.progress >= 1 ? 'Сохраняем на читалке…' : `Отправлено ${Math.floor(item.progress * 100)}%`, done: 'Уже на читалке', error: item.error};
     detail.textContent = labels[item.state]; remove.disabled = busy;
     icon.firstChild.setAttribute('href', item.state === 'done' ? '#icon-check' : '#icon-book');
   }
@@ -145,23 +163,32 @@ $('hotspot').onclick = () => { $('address').value = '192.168.4.1'; $('address').
 $('connect-form').onsubmit = async event => {
   event.preventDefault(); if (busy) return;
   let target;
-  try { target = deviceOrigin($('address').value); } catch (error) { notice(error.message); return; }
-  notice(); connecting = true; $('file-search').value = ''; origin = null; path = '/'; remote = []; setBusy(true); link();
+  try { target = deviceOrigin($('address').value); } catch (error) { connectNotice(error.message); return; }
+  connectNotice(); notice(); connecting = true; $('file-search').value = ''; origin = null; path = '/'; remote = []; setBusy(true); link();
   $('device-status').textContent = 'Подключаемся… Разрешите браузеру доступ к локальной сети.';
   try {
     const status = await (await request(target, '/api/status')).json();
     if (!status || typeof status.version !== 'string') throw new Error('По этому адресу не найден API CrossPoint.');
     const files = await listFiles(target, '/');
     origin = target; remote = files;
-    $('device-status').textContent = `${status.device || 'Xteink'} · ${status.version} · подключено`;
+    $('device-status').textContent = `Подключено: ${deviceName(status.device)}, прошивка ${status.version}`;
+    $('bar-device').textContent = `${deviceName(status.device)}, ${new URL(target).host}`;
     try { localStorage.setItem('polka-address', target); } catch { /* Optional preference. */ }
-  } catch (error) { $('device-status').textContent = 'Нет подключения'; notice(error.message); }
+  } catch (error) { $('device-status').textContent = 'Нет подключения. Проверьте адрес и что на читалке открыт File Transfer.'; connectNotice(error.message); }
   finally {
     connecting = false; setBusy(false);
-    if (!origin) $('folder-status').textContent = 'Не удалось подключиться. Проверьте адрес и инструкцию ниже.';
-    if (origin) fontManager?.refresh(); else fontManager?.reset();
+    if (!origin) fontManager?.reset();
+    if (origin && view === 'connect') location.hash = '#menu';
+    route();
   }
 };
+$('disconnect').onclick = () => {
+  if (busy) return;
+  origin = null; path = '/'; remote = []; fontManager?.reset();
+  $('device-status').textContent = 'Отключено. Чтобы продолжить, подключитесь снова.';
+  controls(); renderRemote(); history.replaceState(null, '', location.pathname); route();
+};
+window.addEventListener('hashchange', route);
 function addFiles(files) {
   if (busy) return;
   let invalid = false;
@@ -243,4 +270,6 @@ $('folder-form').onsubmit = async event => {
 window.addEventListener('beforeunload', event => { if (transferring || wallpaperEditor?.isSending() || fontManager?.isSending()) { event.preventDefault(); event.returnValue = ''; } });
 wallpaperEditor = initWallpaperEditor({getOrigin: () => origin, isBusy: () => busy, setBusy, onSaved: async () => { if (origin && !busy) await openFolder(path); }});
 fontManager = initFontManager({getOrigin: () => origin, isBusy: () => busy, setBusy});
-link(); controls(); renderRemote();
+link(); controls(); renderRemote(); route();
+// Reconnect to the last reader automatically; on failure the connect step simply stays open.
+try { if (localStorage.getItem('polka-address')) $('connect-form').requestSubmit(); } catch { /* Storage may be disabled. */ }

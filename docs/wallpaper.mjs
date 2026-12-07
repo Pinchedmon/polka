@@ -30,12 +30,12 @@ export function initWallpaperEditor({getOrigin, isBusy, setBusy, onSaved}) {
       const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
       grayscale(pixels.data); ctx.putImageData(pixels, 0, 0);
     } else {
-      ctx.fillStyle = '#8a7f93'; ctx.textAlign = 'center'; ctx.font = '600 30px Unbounded, Nunito, sans-serif';
-      ctx.fillText('Ваша', canvas.width / 2, canvas.height * .45);
-      ctx.fillText('история', canvas.width / 2, canvas.height * .45 + 42);
-      ctx.font = '600 16px Nunito, sans-serif'; ctx.fillText('начинается с картинки', canvas.width / 2, canvas.height * .65);
+      ctx.fillStyle = '#6e6b64'; ctx.textAlign = 'center'; ctx.font = '400 34px Literata, Georgia, serif';
+      ctx.fillText('Здесь будет', canvas.width / 2, canvas.height * .45);
+      ctx.fillText('ваша заставка', canvas.width / 2, canvas.height * .45 + 44);
+      ctx.font = '400 16px Onest, sans-serif'; ctx.fillText('Выберите картинку справа', canvas.width / 2, canvas.height * .6);
     }
-    $('wp-preview-caption').textContent = `${canvas.width} × ${canvas.height} · предпросмотр e-ink`;
+    $('wp-preview-caption').textContent = `${canvas.width} × ${canvas.height}, как на e-ink`;
     if (frame) {
       const fit = framing(image.naturalWidth, image.naturalHeight, canvas.width, canvas.height, frame.rotation, false).scale;
       $('wp-zoom').max = Math.ceil(Math.max(1200, frame.scale / fit * 100));
@@ -116,7 +116,7 @@ export function initWallpaperEditor({getOrigin, isBusy, setBusy, onSaved}) {
       if (id !== decodeId) return;
       if (!next.naturalWidth || next.naturalWidth * next.naturalHeight > 80000000) throw new Error('Картинка слишком большая. Уменьшите её до 80 мегапикселей.');
       image = next; sourceName = file.name;
-      $('wp-source').textContent = `${file.name} · ${next.naturalWidth} × ${next.naturalHeight}`;
+      $('wp-source').textContent = `${file.name}, ${next.naturalWidth} × ${next.naturalHeight}`;
       pointers.clear(); preset(true, 0); status('Подберите кадр. Предпросмотр и готовый BMP совпадают.');
     } catch { status('Не удалось открыть изображение. Попробуйте JPEG, PNG или WebP меньшего размера.'); }
     finally { URL.revokeObjectURL(url); if (id === decodeId) { loading = false; sync(); } }

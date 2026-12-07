@@ -1,0 +1,309 @@
+{
+ "source": "https://github.com/crosspoint-reader/crosspoint-fonts/releases/download/sd-fonts-m1-b4/",
+ "families": [
+  {
+   "name": "Literata",
+   "title": "Literata",
+   "webFamily": "Literata",
+   "description": "Спокойная антиква, созданная для чтения с экрана. Хороший выбор по умолчанию.",
+   "files": [
+    {
+     "name": "Literata_8.cpfont",
+     "size": 583665,
+     "crc32": 211065539
+    },
+    {
+     "name": "Literata_10.cpfont",
+     "size": 713913,
+     "crc32": 3728404708
+    },
+    {
+     "name": "Literata_12.cpfont",
+     "size": 861579,
+     "crc32": 2163943703
+    },
+    {
+     "name": "Literata_14.cpfont",
+     "size": 1046424,
+     "crc32": 1391984760
+    },
+    {
+     "name": "Literata_16.cpfont",
+     "size": 1254706,
+     "crc32": 3978172450
+    },
+    {
+     "name": "Literata_18.cpfont",
+     "size": 1554682,
+     "crc32": 1901396040
+    }
+   ]
+  },
+  {
+   "name": "Lora",
+   "title": "Lora",
+   "webFamily": "Lora",
+   "description": "Мягкая каллиграфическая антиква для художественной прозы.",
+   "files": [
+    {
+     "name": "Lora_8.cpfont",
+     "size": 352483,
+     "crc32": 3347732300
+    },
+    {
+     "name": "Lora_10.cpfont",
+     "size": 453025,
+     "crc32": 3736243492
+    },
+    {
+     "name": "Lora_12.cpfont",
+     "size": 569861,
+     "crc32": 1838054993
+    },
+    {
+     "name": "Lora_14.cpfont",
+     "size": 710482,
+     "crc32": 2085872243
+    },
+    {
+     "name": "Lora_16.cpfont",
+     "size": 873691,
+     "crc32": 1571142285
+    },
+    {
+     "name": "Lora_18.cpfont",
+     "size": 1085480,
+     "crc32": 4060837447
+    }
+   ]
+  },
+  {
+   "name": "Merriweather",
+   "title": "Merriweather",
+   "webFamily": "Merriweather",
+   "description": "Плотная и тёплая, хорошо держится на e-ink в мелком кегле.",
+   "files": [
+    {
+     "name": "Merriweather_8.cpfont",
+     "size": 432883,
+     "crc32": 3460988008
+    },
+    {
+     "name": "Merriweather_10.cpfont",
+     "size": 546048,
+     "crc32": 1378484639
+    },
+    {
+     "name": "Merriweather_12.cpfont",
+     "size": 681032,
+     "crc32": 4213607276
+    },
+    {
+     "name": "Merriweather_14.cpfont",
+     "size": 838857,
+     "crc32": 3852939301
+    },
+    {
+     "name": "Merriweather_16.cpfont",
+     "size": 1019573,
+     "crc32": 3284400190
+    },
+    {
+     "name": "Merriweather_18.cpfont",
+     "size": 1224800,
+     "crc32": 3246043896
+    }
+   ]
+  },
+  {
+   "name": "Alegreya",
+   "title": "Alegreya",
+   "webFamily": "Alegreya",
+   "description": "Живая литературная антиква с заметным характером.",
+   "files": [
+    {
+     "name": "Alegreya_8.cpfont",
+     "size": 398656,
+     "crc32": 1467497147
+    },
+    {
+     "name": "Alegreya_10.cpfont",
+     "size": 518011,
+     "crc32": 925650512
+    },
+    {
+     "name": "Alegreya_12.cpfont",
+     "size": 657591,
+     "crc32": 2342026565
+    },
+    {
+     "name": "Alegreya_14.cpfont",
+     "size": 822680,
+     "crc32": 2405348657
+    },
+    {
+     "name": "Alegreya_16.cpfont",
+     "size": 1009743,
+     "crc32": 3470339765
+    },
+    {
+     "name": "Alegreya_18.cpfont",
+     "size": 1223609,
+     "crc32": 220581077
+    }
+   ]
+  },
+  {
+   "name": "Vollkorn",
+   "title": "Vollkorn",
+   "webFamily": "Vollkorn",
+   "description": "Классический книжный шрифт, как в бумажном издании.",
+   "files": [
+    {
+     "name": "Vollkorn_8.cpfont",
+     "size": 518055,
+     "crc32": 2662298200
+    },
+    {
+     "name": "Vollkorn_10.cpfont",
+     "size": 648026,
+     "crc32": 3112510640
+    },
+    {
+     "name": "Vollkorn_12.cpfont",
+     "size": 795976,
+     "crc32": 3300211203
+    },
+    {
+     "name": "Vollkorn_14.cpfont",
+     "size": 973848,
+     "crc32": 3434178128
+    },
+    {
+     "name": "Vollkorn_16.cpfont",
+     "size": 1176380,
+     "crc32": 3850762031
+    },
+    {
+     "name": "Vollkorn_18.cpfont",
+     "size": 1410238,
+     "crc32": 455463158
+    }
+   ]
+  },
+  {
+   "name": "SourceSerif4",
+   "title": "Source Serif",
+   "webFamily": "Source Serif 4",
+   "description": "Строгая переходная антиква, ровная и собранная.",
+   "files": [
+    {
+     "name": "SourceSerif4_8.cpfont",
+     "size": 477129,
+     "crc32": 3643549956
+    },
+    {
+     "name": "SourceSerif4_10.cpfont",
+     "size": 606113,
+     "crc32": 1869191702
+    },
+    {
+     "name": "SourceSerif4_12.cpfont",
+     "size": 752545,
+     "crc32": 3963268164
+    },
+    {
+     "name": "SourceSerif4_14.cpfont",
+     "size": 931556,
+     "crc32": 2532771407
+    },
+    {
+     "name": "SourceSerif4_16.cpfont",
+     "size": 1131298,
+     "crc32": 3659642335
+    },
+    {
+     "name": "SourceSerif4_18.cpfont",
+     "size": 1362634,
+     "crc32": 2589989912
+    }
+   ]
+  },
+  {
+   "name": "Bitter",
+   "title": "Bitter",
+   "webFamily": "Bitter",
+   "description": "Брусковые засечки, сделан с расчётом на e-ink.",
+   "files": [
+    {
+     "name": "Bitter_8.cpfont",
+     "size": 394443,
+     "crc32": 1116420948
+    },
+    {
+     "name": "Bitter_10.cpfont",
+     "size": 503762,
+     "crc32": 2761431551
+    },
+    {
+     "name": "Bitter_12.cpfont",
+     "size": 628865,
+     "crc32": 3229452444
+    },
+    {
+     "name": "Bitter_14.cpfont",
+     "size": 780856,
+     "crc32": 3512290532
+    },
+    {
+     "name": "Bitter_16.cpfont",
+     "size": 949251,
+     "crc32": 3651089634
+    },
+    {
+     "name": "Bitter_18.cpfont",
+     "size": 1144788,
+     "crc32": 1471407462
+    }
+   ]
+  },
+  {
+   "name": "Inter",
+   "title": "Inter",
+   "webFamily": "Inter",
+   "description": "Нейтральный шрифт без засечек для тех, кто любит гротеск.",
+   "files": [
+    {
+     "name": "Inter_8.cpfont",
+     "size": 532439,
+     "crc32": 1835177753
+    },
+    {
+     "name": "Inter_10.cpfont",
+     "size": 669320,
+     "crc32": 478495827
+    },
+    {
+     "name": "Inter_12.cpfont",
+     "size": 837179,
+     "crc32": 4013733463
+    },
+    {
+     "name": "Inter_14.cpfont",
+     "size": 1026838,
+     "crc32": 2608295170
+    },
+    {
+     "name": "Inter_16.cpfont",
+     "size": 1248939,
+     "crc32": 3905806273
+    },
+    {
+     "name": "Inter_18.cpfont",
+     "size": 1496501,
+     "crc32": 4137320638
+    }
+   ]
+  }
+ ]
+}
